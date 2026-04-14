@@ -1,8 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://fake-project.supabase.co';
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'fake-key';
 
-// Se as variáveis não existirem, o cliente não será criado, 
-// o que é o comportamento esperado por segurança.
+// Fallback para evitar tela preta na Vercel caso variáveis de ambiente não estejam configuradas
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
